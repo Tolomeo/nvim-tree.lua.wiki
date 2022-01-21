@@ -1,0 +1,43 @@
+Here is a small snippet of code to open the file under the cursor in telescope
+
+```lua
+function M.launch_live_grep(opts)
+  return M.launch_telescop("live_grep", opts)
+end
+
+function M.launch_find_files(opts)
+  return M.launch_telescope("find_files", opts)
+end
+
+function M.launch_telescope(func_name, opts)
+  local telescope_status_ok, _ = pcall(require, "telescope")
+  if not telescope_status_ok then
+    return
+  end
+  local lib_status_ok, lib = pcall(require, "nvim-tree.lib")
+  if not lib_status_ok then
+    return
+  end
+  local node = lib.get_node_at_cursor()
+  local is_folder = node.has_children and true
+  local basedir = is_folder and node.absolute_path or vim.fn.fnamemodify(node.absolute_path, ":h")
+  vim.api.nvim_out_write(string.format("Got: %s \n", basedir))
+  opts = opts or {}
+  opts.cwd = basedir
+  return require("telescope.builtin.files")[func_name](opts)
+end
+```
+
+And then to use it, add something like this depending on your configuration structure
+
+```lua
+local function custom_callback(callback_name)
+    return string.format(":lua require('core.nvimtree').%s()<CR>", callback_name)
+end
+
+-- this is passed in the call to setup
+ local mappings_list = {
+      { key = "<c-f>", cb = custom_callback "launch_find_files" },
+      { key = "<c-g>", cb = custom_callback "launch_live_grep" },
+}
+```
