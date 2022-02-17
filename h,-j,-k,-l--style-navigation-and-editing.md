@@ -1,10 +1,10 @@
 Hotkeys that keep your fingers using <kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd>, <kbd>l</kbd> for navigation and opening.
 * <kbd>Ctrl</kbd> + <kbd>h</kbd> | Open tree
-* <kbd>h</kbd> | Collapse current node
+* <kbd>h</kbd> | Collapse current containing folder
 * <kbd>H</kbd> | Collapse Tree
-* <kbd>l</kbd> | Open folder if folder or edit file and close tree
-* <kbd>L</kbd> | Open vsplit but keep tree focused
-
+* <kbd>l</kbd> | Open node if it is a folder, else edit the file and close tree
+* <kbd>L</kbd> | Open node if it is a folder, else create vsplit of file and keep cursor focus on tree
+ 
 In particular, <kbd>L</kbd> is quite nice for opening a few files in quick succession without losing focus of the tree while using <kbd>l</kbd> for just editing a file in the current buffer.
 
 To do so, you'll want to add some mappings with your own `action_cb`:
