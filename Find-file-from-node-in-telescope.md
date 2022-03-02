@@ -13,7 +13,11 @@ local view_selection = function(prompt_bufnr, map)
   actions.select_default:replace(function()
     actions.close(prompt_bufnr)
     local selection = action_state.get_selected_entry()
-    openfile.fn('preview', selection[1])
+    local filename = selection.filename
+    if (filename == nil) then
+      filename = selection[1]
+    end
+    openfile.fn('preview', filename)
   end)
   return true
 end
