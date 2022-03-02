@@ -3,8 +3,8 @@ Here is a small snippet of code to open the file under the cursor in telescope
 ```lua
 local lib = require'nvim-tree.lib'
 local openfile = require'nvim-tree.actions.open-file'
-local actions = require "telescope.actions"
-local action_state = require "telescope.actions.state"
+local actions = require'telescope.actions'
+local action_state = require'telescope.actions.state'
 
 local view_selection = function(prompt_bufnr, map)
   actions.select_default:replace(function()
@@ -34,13 +34,15 @@ function M.launch_telescope(func_name, opts)
   local node = lib.get_node_at_cursor()
   local is_folder = node.has_children and true
   local basedir = is_folder and node.absolute_path or vim.fn.fnamemodify(node.absolute_path, ":h")
+  if (node.name == '..' and TreeExplorer ~= nil) then
+    basedir = TreeExplorer.cwd
+  end
+
   vim.api.nvim_out_write(string.format("Got: %s \n", basedir))
-  opts = opts or {}
   local opts = {
-      search_dirs = { node.absolute_path },
+      cwd = basedir,
       attach_mappings = view_selection
   }
-  opts.cwd = basedir
   return require("telescope.builtin.files")[func_name](opts)
 end
 ```
