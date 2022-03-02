@@ -1,8 +1,16 @@
 Here is a small snippet of code to open the file under the cursor in telescope
 
 ```lua
+local view_selection = function(prompt_bufnr, map)
+  actions.select_default:replace(function()
+    local selection = action_state.get_selected_entry()
+    openfile.fn('preview', selection[1])
+  end)
+  return true
+end
+
 function M.launch_live_grep(opts)
-  return M.launch_telescop("live_grep", opts)
+  return M.launch_telescope("live_grep", opts)
 end
 
 function M.launch_find_files(opts)
@@ -23,6 +31,10 @@ function M.launch_telescope(func_name, opts)
   local basedir = is_folder and node.absolute_path or vim.fn.fnamemodify(node.absolute_path, ":h")
   vim.api.nvim_out_write(string.format("Got: %s \n", basedir))
   opts = opts or {}
+  local opts = {
+      search_dirs = { node.absolute_path },
+      attach_mappings = view_selection
+  }
   opts.cwd = basedir
   return require("telescope.builtin.files")[func_name](opts)
 end
