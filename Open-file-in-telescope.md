@@ -39,12 +39,13 @@ function M.launch_telescope(func_name, opts)
   end
 
   vim.api.nvim_out_write(string.format("Got: %s \n", basedir))
-  local opts = {
-      cwd = basedir,
-      attach_mappings = view_selection
-  }
+  opts = opts or {}
+  opts.cwd = basedir
+  opts.attach_mappings = view_selection
   return require("telescope.builtin.files")[func_name](opts)
 end
+
+return M
 ```
 
 And then to use it, add something like this depending on your configuration structure
