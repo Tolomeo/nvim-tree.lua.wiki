@@ -1,5 +1,7 @@
 Here is a small snippet of code to open the file under the cursor in telescope
 
+File named 'treeutils.lua'
+
 ```lua
 local lib = require'nvim-tree.lib'
 local openfile = require'nvim-tree.actions.open-file'
@@ -8,6 +10,7 @@ local action_state = require'telescope.actions.state'
 
 local view_selection = function(prompt_bufnr, map)
   actions.select_default:replace(function()
+    actions.close(prompt_bufnr)
     local selection = action_state.get_selected_entry()
     openfile.fn('preview', selection[1])
   end)
@@ -37,10 +40,9 @@ function M.launch_telescope(func_name, opts)
   if (node.name == '..' and TreeExplorer ~= nil) then
     basedir = TreeExplorer.cwd
   end
-
-  vim.api.nvim_out_write(string.format("Got: %s \n", basedir))
   opts = opts or {}
   opts.cwd = basedir
+  opts.search_dirs = { basedir }
   opts.attach_mappings = view_selection
   return require("telescope.builtin.files")[func_name](opts)
 end
@@ -52,7 +54,7 @@ And then to use it, add something like this depending on your configuration stru
 
 ```lua
 local function custom_callback(callback_name)
-    return string.format(":lua require('core.nvimtree').%s()<CR>", callback_name)
+    return string.format(":lua require('treeutils').%s()<CR>", callback_name)
 end
 
 -- this is passed in the call to setup
