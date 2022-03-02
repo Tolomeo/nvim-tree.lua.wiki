@@ -7,6 +7,7 @@ local lib = require'nvim-tree.lib'
 local openfile = require'nvim-tree.actions.open-file'
 local actions = require'telescope.actions'
 local action_state = require'telescope.actions.state'
+local M = {}
 
 local view_selection = function(prompt_bufnr, map)
   actions.select_default:replace(function()
@@ -58,8 +59,15 @@ local function custom_callback(callback_name)
 end
 
 -- this is passed in the call to setup
- local mappings_list = {
-      { key = "<c-f>", cb = custom_callback "launch_find_files" },
-      { key = "<c-g>", cb = custom_callback "launch_live_grep" },
+
+require 'nvim-tree'.setup {
+    view = {
+        mappings = {
+            list = {
+              { key = "<c-f>", cb = custom_callback "launch_find_files" },
+              { key = "<c-g>", cb = custom_callback "launch_live_grep" },
+            }
+        }
+    }
 }
 ```
