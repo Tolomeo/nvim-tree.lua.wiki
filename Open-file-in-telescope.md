@@ -1,6 +1,11 @@
 Here is a small snippet of code to open the file under the cursor in telescope
 
 ```lua
+local lib = require'nvim-tree.lib'
+local openfile = require'nvim-tree.actions.open-file'
+local actions = require "telescope.actions"
+local action_state = require "telescope.actions.state"
+
 local view_selection = function(prompt_bufnr, map)
   actions.select_default:replace(function()
     local selection = action_state.get_selected_entry()
