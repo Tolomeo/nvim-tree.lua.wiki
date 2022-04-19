@@ -7,8 +7,8 @@ local git_add = function()
   local node = lib.get_node_at_cursor()
   local gs = node.git_status
 
-  -- If the file is untracked, unstaged or partially staged, we "git add"
-  if gs == "??" or gs == "MM" or gs == " M" then
+  -- If the file is untracked, unstaged or partially staged, we stage it
+  if gs == "??" or gs == "MM" or gs == "AM" or gs == " M" then
     vim.cmd("silent !git add " .. node.absolute_path)
 
   -- If the file is staged, we unstage
