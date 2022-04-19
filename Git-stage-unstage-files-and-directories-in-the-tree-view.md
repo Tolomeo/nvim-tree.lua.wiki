@@ -12,7 +12,7 @@ local git_add = function()
     vim.cmd("silent !git add " .. node.absolute_path)
 
   -- If the file is staged, we unstage
-  elseif gs == "M " then
+  elseif gs == "M " or gs == "A " then
     vim.cmd("silent !git restore --staged " .. node.absolute_path)
   end
 
