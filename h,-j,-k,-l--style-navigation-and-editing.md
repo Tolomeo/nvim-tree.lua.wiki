@@ -39,7 +39,7 @@ local view = require("nvim-tree.view")
 
 
 local function collapse_all()
-    require("nvim-tree.actions.collapse-all").fn()
+    require("nvim-tree.actions.tree-modifiers.collapse-all").fn()
 end
 
 local function edit_or_open()
@@ -49,14 +49,14 @@ local function edit_or_open()
 
     -- Just copy what's done normally with vsplit
     if node.link_to and not node.nodes then
-        require('nvim-tree.actions.open-file').fn(action, node.link_to)
+        require('nvim-tree.actions.node.open-file').fn(action, node.link_to)
         view.close() -- Close the tree if file was opened
 
     elseif node.nodes ~= nil then
         lib.expand_or_collapse(node)
 
     else
-        require('nvim-tree.actions.open-file').fn(action, node.absolute_path)
+        require('nvim-tree.actions.node.open-file').fn(action, node.absolute_path)
         view.close() -- Close the tree if file was opened
     end
 
@@ -69,13 +69,13 @@ local function vsplit_preview()
 
     -- Just copy what's done normally with vsplit
     if node.link_to and not node.nodes then
-        require('nvim-tree.actions.open-file').fn(action, node.link_to)
+        require('nvim-tree.actions.node.open-file').fn(action, node.link_to)
 
     elseif node.nodes ~= nil then
         lib.expand_or_collapse(node)
 
     else
-        require('nvim-tree.actions.open-file').fn(action, node.absolute_path)
+        require('nvim-tree.actions.node.open-file').fn(action, node.absolute_path)
 
     end
 
