@@ -1,4 +1,4 @@
-By default, the `live filter` don't filter the directory names but it's so painful if you have many folders in your project.
+By default, the `live filter` doesn't filter the directory names but it's so painful if you have many folders in your project.
 
 ## The setting
 
