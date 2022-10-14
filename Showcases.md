@@ -1,3 +1,7 @@
+Examples of user's setups.
+
+Please add your own, along with a link to the source containing your `require("nvim-tree").setup`.
+
 ### kyazdani42
 
 ![alt text](https://user-images.githubusercontent.com/17254073/195207043-e1829a8b-7e73-4f7a-97b2-f65dc31387ce.png "kyazdani42 tree")
