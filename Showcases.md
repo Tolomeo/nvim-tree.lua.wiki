@@ -1,6 +1,6 @@
 Examples of user's setups.
 
-Please add your own, along with a link to the source containing your `require("nvim-tree").setup`.
+Please add your own, along with a link to the source containing your `require("nvim-tree").setup`
 
 ### kyazdani42
 
