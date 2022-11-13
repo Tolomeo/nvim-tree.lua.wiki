@@ -69,3 +69,11 @@ Watch:
 tail -F ~/.cache/nvim/nvim-tree.log
 ```
 
+# Re-running setup
+
+Setup may be run many times by the user and you are encouraged to test it.
+
+```lua
+:lua _G.setup()
+```
+
