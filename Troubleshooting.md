@@ -25,11 +25,28 @@ Please attach `$XDG_CACHE_HOME/nvim/nvim-tree.log` if you raise an issue.
 
 # Performance Tips
 
+## Fish
+
 If you are using fish as an editor shell (which might be fixed in the future), try set `shell=/bin/bash` in your vim config. Alternatively, you can [prevent fish from loading interactive configuration in a non-interactive shell](https://github.com/nvim-tree/nvim-tree.lua/issues/549#issuecomment-1127394585).
 
-Try manually running the git command (see the logs) in your shell e.g. `git --no-optional-locks status --porcelain=v1 --ignored=matching -u`.
+## Git Timeouts
 
 Huge git repositories may timeout after the default `git.timeout` of 400ms. Try increasing that in your setup if you see `[git] job timed out` in the logs.
 
+Try manually running the git command (see the logs) in your shell e.g. `git --no-optional-locks status --porcelain=v1 --ignored=matching -u`.
+
 Try temporarily disabling git integration by setting `git.enable = false`
+
+## Git fsmonitor Daemon
+
+MacOS and some Windows users may enable git's file system monitor daemon to greatly improve performance. See [Improve Git monorepo performance with a file system monitor](https://github.blog/2022-06-29-improve-git-monorepo-performance-with-a-file-system-monitor/).
+
+Unfortunately this is not available for Linux.
+
+Enable for your repo:
+
+```sh
+git config core.fsmonitor true
+git config core.untrackedcache true
+```
 
