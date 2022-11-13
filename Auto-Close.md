@@ -29,6 +29,8 @@ You could adopt the complete solutions developed by users.
 
 # [@rwblokzijl](https://www.github.com/rwblokzijl)
 
+[Source](https://github.com/nvim-tree/nvim-tree.lua/pull/1698#issuecomment-1312440956)
+
 This will:
 1. Close the tab if nvim-tree is the last buffer in the tab (after closing a buffer)
 2. Close vim if nvim-tree is the last buffer (after closing a buffer)
