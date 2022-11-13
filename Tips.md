@@ -30,8 +30,6 @@ If you `:set nosplitright`, the files will open on the left side of the tree, pl
 
 # Hide .git Directory
 
-[@alex-courtis](https://www.github.com/alex-courtis)
-
 You can hide the `.git` folder via a custom filter, see `:help nvim-tree.filters.custom`
 
 ```lua
@@ -41,4 +39,8 @@ filters = { custom = { "^.git$" } }
 # Disable Icons
 
 To disable the display of icons see `:help nvim-tree.renderer.icons.show`
+
+# Netrw Keeps Popping Up
+
+Eagerly disable Netrw: `:help nvim-tree.disable_netrw`
 
