@@ -1,5 +1,9 @@
 Additions and changes are most gratefully appreciated.
 
-Please show off your configuration in SHOWCASES.
+Show off your setup in [Showcases](./Showcases)
 
-Please add pages with your TIPS or RECIPES to share your productivity with others.
+Add [Tips](./Tips) and [Recipes](./Recipes) to share your productivity with others.
+
+Please credit yourself when adding:
+`[@username](https://www.github.com/username)`
+
