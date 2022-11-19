@@ -1,6 +1,6 @@
 # Getting Started
 
-[Fork](https://github.com/nvim-tree/nvim-tree.lua/fork) this repo and take a look at `CONTRIBUTING.md`.
+[Fork](https://github.com/nvim-tree/nvim-tree.lua/fork) this repo and read through [CONTRIBUTING.md](https://github.com/nvim-tree/nvim-tree.lua/blob/master/CONTRIBUTING.md)
 
 # Clean Room
 
