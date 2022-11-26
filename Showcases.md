@@ -31,4 +31,5 @@ Source: [nvim-tree.lua](https://github.com/alex-courtis/arch/blob/b5f24e0e7b6554
 
 ### [@ItsTerm1n4l](https://github.com/ItsTerm1n4l)
 > Always WIP
+
 ![screenshot_2022-11-26_17-40-11_624514770](https://user-images.githubusercontent.com/118511626/204101868-d89498d8-721d-48d6-bdbe-abdd7c9d4191.png)
