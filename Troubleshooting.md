@@ -50,3 +50,31 @@ git config core.fsmonitor true
 git config core.untrackedcache true
 ```
 
+# Icons Not Correctly Shown
+
+Your terminal emulator must be configured to use the [patched font](https://www.nerdfonts.com/) such as "Hack Nerd Font".
+
+## Linux
+
+The patched font can be configured as the default monospace font, which terminal emulators, browsers etc. will likely use. See [Font configuration](https://wiki.archlinux.org/title/Font_configuration) for further information.
+
+Example `~/.config/fontconfig/fonts.conf`
+
+```xml
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+    <alias>
+        <family>monospace</family>
+        <prefer>
+            <family>Hack Nerd Font</family>
+        </prefer>
+    </alias>
+</fontconfig>
+```
+
+You can validate this configuration:
+```sh
+:; fc-match monospace
+Hack Regular Nerd Font Complete.ttf: "Hack Nerd Font" "Regular"
+```
