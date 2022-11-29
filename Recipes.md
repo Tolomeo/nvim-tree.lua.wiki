@@ -224,3 +224,13 @@ require("nvim-tree").setup {
   }
 }
 ```
+
+# Fix tab titles when opening file in new tab
+```lua
+local swap_then_open_tab = function()
+	local node = lib.get_node_at_cursor()
+	vim.cmd("wincmd l")
+	api.node.open.tab(node)
+end
+-- { key = "t", action = "swap_then_open_tab", action_cb = swap_then_open_tab },
+```
