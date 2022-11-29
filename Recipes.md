@@ -229,6 +229,8 @@ require("nvim-tree").setup {
 
 [@sarahkittyy](https://www.github.com/sarahkittyy)
 
+By default, opening a file in a new tab leaves NvimTree_1 as the text in the tab bar. This function will run `<C-w>l` before opening a new tab to set the tab title to the split adjacent to the tree.
+
 ```lua
 local swap_then_open_tab = function()
 	local node = lib.get_node_at_cursor()
