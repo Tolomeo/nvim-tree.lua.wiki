@@ -226,6 +226,9 @@ require("nvim-tree").setup {
 ```
 
 # Fix tab titles when opening file in new tab
+
+[@sarahkittyy](https://www.github.com/sarahkittyy)
+
 ```lua
 local swap_then_open_tab = function()
 	local node = lib.get_node_at_cursor()
