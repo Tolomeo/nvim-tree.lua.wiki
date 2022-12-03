@@ -44,7 +44,7 @@ To disable the display of icons see `:help nvim-tree.renderer.icons.show`
 
 Eagerly disable Netrw: `:help nvim-tree.disable_netrw`
 
-# Vim-startify not opening along with nvim-tree.lua
+# Open vim-startify along with nvim-tree.lua on startup/setup
 
 
 If you are using `init.lua`:
