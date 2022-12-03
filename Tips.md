@@ -44,3 +44,27 @@ To disable the display of icons see `:help nvim-tree.renderer.icons.show`
 
 Eagerly disable Netrw: `:help nvim-tree.disable_netrw`
 
+# Vim-startify not opening along with nvim-tree.lua
+
+
+If you are using `init.lua`:
+```lua
+require("nvim-tree").setup{
+  open_on_setup = true,
+  ignore_buffer_on_setup = true,
+}
+```
+
+If you are using `init.vim`:
+```vim
+lua << EOF
+require("nvim-tree").setup{
+  open_on_setup = true,
+  ignore_buffer_on_setup = true,
+}
+EOF
+```
+
+Why this? Because, only `open_on_setup = true,` opens nvim-tree.lua on startup but doesn't open vim-startify
+
+While `open_on_setup = true,` **&** `ignore_buffer_on_setup = true,` opens vim-startify along with nvim-tree.lua and puts the cursor in the vim-startify window
