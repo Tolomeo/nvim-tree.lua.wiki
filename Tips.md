@@ -68,3 +68,16 @@ EOF
 Why this? Because, only `open_on_setup = true,` opens nvim-tree.lua on startup but doesn't open vim-startify
 
 While `open_on_setup = true,` **&** `ignore_buffer_on_setup = true,` opens vim-startify along with nvim-tree.lua and puts the cursor in the vim-startify window
+
+# Don't Open nvim-tree When Creating Git Commit Message
+
+Opening nvim-tree on setup adds little value when executing `git commit ...` and can be annoying when using `update_focused_file`. Stop it:
+
+```lua
+open_on_setup = true,
+open_on_setup_file = true,
+ignore_ft_on_setup = {
+  "gitcommit",
+},
+```
+
