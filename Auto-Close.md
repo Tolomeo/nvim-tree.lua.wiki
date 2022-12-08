@@ -38,6 +38,7 @@ This will:
 
 ```lua
 local function tab_win_closed(winnr)
+  local api = require"nvim-tree.api"
   local tabnr = vim.api.nvim_win_get_tabpage(winnr)
   local bufnr = vim.api.nvim_win_get_buf(winnr)
   local buf_info = vim.fn.getbufinfo(bufnr)[1]
