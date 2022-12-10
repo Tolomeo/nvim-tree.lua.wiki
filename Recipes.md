@@ -261,7 +261,7 @@ require('nvim-tree').setup({
         local window_h_int = math.floor(window_h)
         local center_x = (screen_w - window_w) / 2
         local center_y = ((vim.opt.lines:get() - window_h) / 2)
-                 - vim.opt.cmdheight:get()
+                         - vim.opt.cmdheight:get()
         return {
           border = 'rounded',
           relative = 'editor',
