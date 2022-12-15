@@ -1,6 +1,8 @@
 # Diagnostic Logging
 
-You may enable diagnostic logging to `$XDG_CACHE_HOME/nvim/nvim-tree.log`. See `:help nvim-tree.log`
+You may enable diagnostic logging to nvim's cache standard-path. See `:help nvim-tree.log` and `:help standard-path`.
+
+This is usually `$XDG_CACHE_HOME/nvim/nvim-tree.log`. Use `:echo stdpath("cache")` to confirm the location on your system.
 
 # Performance Issues
 
