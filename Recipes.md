@@ -381,7 +381,7 @@ local function tree_actions_menu(node)
 end
 ```
 
-Finally, you will need to create a keymap for the created function.
+Finally, you will need to add a keymap for the created function.
 
 ```lua
 require("nvim-tree").setup({
