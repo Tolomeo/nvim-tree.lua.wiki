@@ -386,12 +386,12 @@ Finally, you will need to add a keymap for the created function.
 ```lua
 require("nvim-tree").setup({
 	-- ... other nvim-tree configs
-	on_attach = function(buf)
+	on_attach = function(buffer)
 			vim.keymap.set(
 				"n",
 				"<C-Space>",
 				tree_actions_menu,
-				{ buffer = tree_buffer, noremap = true, silent = true }
+				{ buffer = buffer, noremap = true, silent = true }
 			)
 		end,
 	end
